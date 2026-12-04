@@ -1,40 +1,58 @@
 package dev.rukavanov.userspets.service;
 
-import dev.rukavanov.userspets.dto.users.UserCreateDto;
+import dev.rukavanov.userspets.data.DataStorage;
 import dev.rukavanov.userspets.dto.users.UserUpdateDto;
+import dev.rukavanov.userspets.model.Pet;
 import dev.rukavanov.userspets.model.User;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 @Service
 public class UserService {
 
+    private final DataStorage dataStorage;
     private Long userId = 0L;
-    private Map<Long, User> users = new HashMap<>();
+
+    public UserService(DataStorage dataStorage) {
+        this.dataStorage = dataStorage;
+    }
+
 
     public User createUser(User request) {
-        User newUser = new User(++userId, request.name(), request.email(), request.age(), List.of());
-        users.put(userId, newUser);
+        User newUser = new User(++userId, request.getName(), request.getEmail(), request.getAge(), new ArrayList<>());
+        dataStorage.getUsers().put(newUser.getId(), newUser);
         return newUser;
     }
 
     public User getUserById(Long userId) {
-        return users.get(userId);
+        return Optional.ofNullable(dataStorage.getUsers().get(userId))
+                .orElseThrow(() -> new NoSuchElementException("User with id " + userId + " does not exist"));
     }
 
     public User updateUser(Long userId, UserUpdateDto userToUpdate) {
-        User user = users.get(userId);
-        if (users.get(userId) == null) {
-            throw new NoSuchElementException("User " + userId + " not found");
+        User user = dataStorage.getUsers().get(userId);
+        if (dataStorage.getUsers().get(userId) == null) {
+            throw new NoSuchElementException("User with id " + userId + " does not exist");
         }
-        User updatedUser = new User(userId, userToUpdate.name(), userToUpdate.email(), userToUpdate.age(), user.pets());
-        users.put(userId, updatedUser);
+        User updatedUser = new User(userId, userToUpdate.name(), userToUpdate.email(), userToUpdate.age(), user.getPets());
+        dataStorage.getUsers().put(userId, updatedUser);
         return updatedUser;
 
+    }
+
+    public void deleteUserById(Long userId) {
+        if (dataStorage.getUsers().get(userId) == null) {
+            throw new NoSuchElementException("User with id " + userId + " does not exist");
+        }
+
+        for (Pet pet : dataStorage.getUsers().get(userId).getPets()) {
+            dataStorage.getPets().remove(pet.id());
+        }
+
+        dataStorage.getUsers().remove(userId);
     }
 
 }

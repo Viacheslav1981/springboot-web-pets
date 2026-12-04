@@ -26,28 +26,20 @@ public class UserDtoConverter {
     }
 
     public UserCreateDto toUserCreateDto(User user) {
-        return new UserCreateDto(user.name(), user.email(), user.age());
+        return new UserCreateDto(user.getName(), user.getEmail(), user.getAge());
     }
 
     public UserResponseDto toUserResponseDto(User user) {
-        return new UserResponseDto(user.id(),
-                user.name(),
-                user.email(),
-                user.age(),
-                user.pets()
+        return new UserResponseDto(user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getAge(),
+                user.getPets()
                         .stream()
                         .map(petDtoConverter::toPetResponseDto)
                         .toList());
 
     }
-
-//    public User toUserUpdateDto(UserUpdateDto userUpdateDto, User user) {
-//        return new User(user.id(),
-//                userUpdateDto.name(),
-//                userUpdateDto.email(),
-//                userUpdateDto.age(),
-//                user.pets());
-//    }
 
     public UserUpdateDto toUserUpdate(UserUpdateDto userUpdateDto) {
         return new UserUpdateDto(

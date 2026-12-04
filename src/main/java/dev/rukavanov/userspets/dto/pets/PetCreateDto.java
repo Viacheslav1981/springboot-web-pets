@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 
 public record PetCreateDto(
         @NotBlank String name,
-        @NotBlank Long userId
+        Long userId
 
 ) {
 }

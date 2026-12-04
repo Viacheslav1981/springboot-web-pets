@@ -35,7 +35,7 @@ public class UserController {
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDto> getUserById(
             @PathVariable Long id
-    ){
+    ) {
         var user = userService.getUserById(id);
         return ResponseEntity.ok(userDtoConverter.toUserResponseDto(user));
     }
@@ -44,9 +44,16 @@ public class UserController {
     public ResponseEntity<UserUpdateDto> updateUser(
             @PathVariable Long id,
             @RequestBody @Valid UserUpdateDto request
-    ){
+    ) {
         userService.updateUser(id, request);
-
         return ResponseEntity.ok(userDtoConverter.toUserUpdate(request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(
+            @PathVariable Long id
+    ) {
+        userService.deleteUserById(id);
+        return ResponseEntity.noContent().build();
     }
 }
