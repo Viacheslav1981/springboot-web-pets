@@ -3,9 +3,7 @@ package dev.rukavanov.userspets.converter;
 import dev.rukavanov.userspets.dto.pets.PetCreateDto;
 import dev.rukavanov.userspets.dto.pets.PetResponseDto;
 import dev.rukavanov.userspets.dto.pets.PetUpdateDto;
-import dev.rukavanov.userspets.dto.users.UserCreateDto;
 import dev.rukavanov.userspets.model.Pet;
-import dev.rukavanov.userspets.model.User;
 import org.springframework.stereotype.Component;
 
 @Component

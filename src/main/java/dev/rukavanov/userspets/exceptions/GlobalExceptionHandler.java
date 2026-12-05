@@ -41,7 +41,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UnexpectedTypeException.class)
     public ResponseEntity<ServerMessageError> handleBadRequest(
             UnexpectedTypeException ex
-    ){
+    ) {
         log.info(ex.getMessage(), ex);
         var error = new ServerMessageError("Internal error  ",
                 ex.getMessage(), LocalDateTime.now());

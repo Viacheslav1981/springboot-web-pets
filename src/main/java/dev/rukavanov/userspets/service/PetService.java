@@ -6,8 +6,6 @@ import dev.rukavanov.userspets.model.Pet;
 import dev.rukavanov.userspets.model.User;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 

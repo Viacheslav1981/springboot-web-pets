@@ -51,7 +51,6 @@ public class UserService {
         for (Pet pet : dataStorage.getUsers().get(userId).getPets()) {
             dataStorage.getPets().remove(pet.id());
         }
-
         dataStorage.getUsers().remove(userId);
     }
 

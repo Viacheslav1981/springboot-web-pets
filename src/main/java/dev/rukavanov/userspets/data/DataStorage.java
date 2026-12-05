@@ -3,7 +3,6 @@ package dev.rukavanov.userspets.data;
 import dev.rukavanov.userspets.model.Pet;
 import dev.rukavanov.userspets.model.User;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.HashMap;
 import java.util.Map;
