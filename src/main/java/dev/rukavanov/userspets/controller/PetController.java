@@ -22,12 +22,12 @@ public class PetController {
     }
 
     @PostMapping
-    public ResponseEntity<PetCreateDto> createPet(
+    public ResponseEntity<PetResponseDto> createPet(
             @RequestBody @Valid PetCreateDto petCreateDto) {
         var savedPet = petService.createPet(petDtoConverter.toPet(petCreateDto));
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(petDtoConverter.toPetCreateDto(savedPet));
+                .body(petDtoConverter.toPetResponseDto(savedPet));
     }
 
     @GetMapping("/{id}")
@@ -37,10 +37,10 @@ public class PetController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PetUpdateDto> updatePet(@PathVariable Long id,
+    public ResponseEntity<PetResponseDto> updatePet(@PathVariable Long id,
                                                   @RequestBody @Valid PetUpdateDto petUpdateDto) {
         var updatedPet = petService.updatePet(id, petUpdateDto);
-        return ResponseEntity.ok(petDtoConverter.toPetUpdateDto(updatedPet));
+        return ResponseEntity.ok(petDtoConverter.toPetResponseDto(updatedPet));
     }
 
     @DeleteMapping("/{id}")

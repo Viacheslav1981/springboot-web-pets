@@ -23,12 +23,12 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserCreateDto> createUser(
+    public ResponseEntity<UserResponseDto> createUser(
             @RequestBody @Valid UserCreateDto request
     ) {
         var savedUser = userService.createUser(userDtoConverter.toUser(request));
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(userDtoConverter.toUserCreateDto(savedUser));
+                .body(userDtoConverter.toUserResponseDto(savedUser));
 
     }
 
@@ -41,12 +41,12 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserUpdateDto> updateUser(
+    public ResponseEntity<UserResponseDto> updateUser(
             @PathVariable Long id,
             @RequestBody @Valid UserUpdateDto request
     ) {
-        userService.updateUser(id, request);
-        return ResponseEntity.ok(userDtoConverter.toUserUpdate(request));
+        var user = userService.updateUser(id, request);
+        return ResponseEntity.ok(userDtoConverter.toUserResponseDto(user));
     }
 
     @DeleteMapping("/{id}")
